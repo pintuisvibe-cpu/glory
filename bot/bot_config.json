@@ -1,0 +1,20 @@
+{
+  "playMode": "normal",
+  "userGameUid": "",
+  "teamBots": 4,
+  "clanId": "",
+  "autoJoinClan": false,
+  "genNamePrefix": "CDX_",
+  "defaultRegion": "BD",
+  "startMatchInterval": 0.015,
+  "newMatchDelay": 0.005,
+  "matchSearchTimeout": 45,
+  "maxConcurrentMatches": 0,
+  "safePlayMode": true,
+  "enableSpeedMovement": false,
+  "enableHttpPing": true,
+  "enableUdpSharding": true,
+  "autoGenerateMissing": true,
+  "discordWebhookUrl": "",
+  "discordNotifyGlory": false
+}

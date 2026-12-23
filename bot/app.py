@@ -181,7 +181,7 @@ GLORY_FILE = os.path.join(CURRENT_DIR, 'glory.json')
 TEAMS_DIR = os.path.join(CURRENT_DIR, 'teams')
 TOKEN_CACHE_TTL = 21600
 START_MATCH_INTERVAL = 0.015
-NEW_MATCH_DELAY = 6.0
+NEW_MATCH_DELAY = 0.005
 MAX_CONCURRENT_MATCHES = 0
 ENABLE_UDP_SHARDING = False if (_IS_TERMUX or _IS_LOW_MEM) else True
 UDP_SHARD_WORKERS = 2 if _IS_CLOUD else min(6, max(2, os.cpu_count() or 4))
@@ -287,7 +287,7 @@ def _gen_veraddr():
     Ver = d['latest_release_version']
     LoginBp = d['server_url'].replace('https://', '').replace('http://', '').rstrip('/')
     return (Ver, Ob, LoginBp)
-GEN_NAME_PREFIX = 'JXE_'
+GEN_NAME_PREFIX = 'CDX_'
 
 def _gen_name():
     chars = string.ascii_lowercase + string.digits
@@ -626,7 +626,7 @@ def _pb(tag, t, color=Colors.WHITE):
         if not isinstance(bot_state, _StubState) or getattr(bot_state, '_is_shard_state', False):
             return
         t_str = datetime.now().strftime('%H:%M:%S')
-        print(f'{color}[{t_str}] [JXE{tag}] {t}{Colors.RESET}', flush=True)
+        print(f'{color}[{t_str}] [CDX{tag}] {t}{Colors.RESET}', flush=True)
     except Exception:
         pass
 
@@ -975,7 +975,7 @@ def cache_get(uid):
                                 _acv = str(a.get('client_version') or '1.135.4')
                                 _acvc = str(a.get('client_version_code') or '2019121489')
                                 _arv = 'OB56'
-                                e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'JXE_{str(uid)[-4:]}', 'region': a.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': _arv, 'client_version': _acv, 'client_version_code': _acvc, 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
+                                e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'CDX_{str(uid)[-4:]}', 'region': a.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': _arv, 'client_version': _acv, 'client_version_code': _acvc, 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
                                 cache[str(uid)] = e
                                 break
             except Exception:
@@ -996,7 +996,7 @@ def cache_get(uid):
                                             _acv = str(a.get('client_version') or '1.135.4')
                                             _acvc = str(a.get('client_version_code') or '2019121489')
                                             _arv = 'OB56'
-                                            e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'JXE_{str(uid)[-4:]}', 'region': tdata.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': _arv, 'client_version': _acv, 'client_version_code': _acvc, 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
+                                            e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'CDX_{str(uid)[-4:]}', 'region': tdata.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': _arv, 'client_version': _acv, 'client_version_code': _acvc, 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
                                             cache[str(uid)] = e
                                             break
                                 if e:
@@ -2376,7 +2376,7 @@ def _sync_decode_packet(packet, key, mask=None, needed_cmds=None):
                 return {'kind': kind, 'layout': layout, 'headerLen': hdr_len, 'msgKey': data[0], 'cmd': cmd, 'flags': f['flags'], 'sendOption': f['sendOption'], 'orderId': f.get('orderId'), 'length': f['length'], 'content': b'', 'crcOk': True if crc_ok is None else crc_ok, 'score': 2, 'total': n}
             if cmd in (MSG_PLAYER_STATE_SYNC, 2001, 20001) and not (f['flags'] & 17):
                 flen = f['length']
-                if flen < 16 or data[hdr_len] != 0 or data[hdr_len + 1] != 2:
+                if flen < 16:
                     return {'kind': kind, 'layout': layout, 'headerLen': hdr_len, 'msgKey': data[0], 'cmd': cmd, 'flags': f['flags'], 'sendOption': f['sendOption'], 'orderId': f.get('orderId'), 'length': flen, 'content': b'', 'crcOk': True, 'score': 2, 'total': n}
         if crc_ok is None:
             crc_ok = (data[1] & 127) == _sync_crc7_buff(0, memoryview(data)[2:])
@@ -2713,7 +2713,7 @@ AUTO_MOVE_MSG_KEYS = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
 AUTO_MOVE_RUN_SPEED = 450.0
 AUTO_MOVE_TURN_PER_TICK = 18.0
 AUTO_MOVE_RADIUS = 2500.0
-ENABLE_LEGACY_ANTI_AFK_FIRE = False
+ENABLE_LEGACY_ANTI_AFK_FIRE = True
 
 class MoveState:
 
@@ -2905,12 +2905,13 @@ async def auto_move_loop(sock, ip, port, key_bytes, mask, state, stop_event, lab
             return False
     next_report = time.time() + AUTO_MOVE_SPAWN_TIMEOUT
     while state.slot is None or state.server_pos is None:
-        if time.time() > next_report and DEBUG_TEAM_PACKETS:
+        if time.time() > next_report:
             print_warning(f'[MOVE]{label} waiting own-state: {state.diagnostics()}')
-            next_report = time.time() + AUTO_MOVE_SPAWN_TIMEOUT
+            next_report = time.time() + 30.0
         if await wait(0.15):
             return
     pos = list(state.server_pos)
+    print_info(f'[MOVE]{label} Active (slot={state.slot})')
     seen_seq = state.server_update_seq
     heading = random.uniform(-math.pi, math.pi)
     anchor = list(pos)
@@ -3043,6 +3044,7 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
             _want_cmds = _UDP_ZONE_CAPTURE_CMDS if (CAPTURE_SAFEZONE_PACKETS and match_index == 1 and _ZONE_CAP_LOGGED < 12) else _UDP_NEEDED_CMDS
             frame = _sync_decode_packet(resp, udp_key_bytes, match_code, needed_cmds=_want_cmds)
             if not frame:
+                move_state.undecoded += 1
                 return
             now_pkt = time.time()
             last_activity = now_pkt
@@ -3055,6 +3057,10 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
             if cmd in (20000, 20001, 20011, 20038):
                 move_state.sync_time_cmd = 20000
                 move_state.sync_move_cmd = 20001
+            if move_state.slot is None and cmd in (20001, 20012, 20038) and not hasattr(move_state, f'_dbg_{cmd}'):
+                setattr(move_state, f'_dbg_{cmd}', True)
+                _cb = frame.get('content') or b''
+                print_info(f'[MOVE-DBG] m#{match_index} cmd={cmd} flags={frame.get("flags")} len={len(_cb)} hex={_cb[:24].hex()}')
             if cmd in _UDP_ZONE_INSPECT_CMDS and CAPTURE_SAFEZONE_PACKETS and _ZONE_CAP_LOGGED < 12:
                 _zbody = frame.get('content') or b''
                 if _zbody:
@@ -3499,7 +3505,7 @@ class _UDPShardCoordinator:
                     p = self._ctx.Process(
                         target=_udp_shard_process_main,
                         args=(sid, cq, self._evt_q),
-                        name=f'JXE-UDP-Shard-{sid}',
+                        name=f'CDX-UDP-Shard-{sid}',
                         daemon=True,
                     )
                     p.start()
@@ -3518,7 +3524,7 @@ class _UDPShardCoordinator:
                         p = self._ctx.Process(
                             target=_udp_shard_process_main,
                             args=(idx, cq, self._evt_q),
-                            name=f'JXE-UDP-Shard-{idx}',
+                            name=f'CDX-UDP-Shard-{idx}',
                             daemon=True,
                         )
                         p.start()
@@ -4648,7 +4654,7 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
                 conf_cnt = len(ts.get('confirmed_members', set()))
             if conf_cnt < req_sz and conf_ev is not None:
                 try:
-                    await asyncio.wait_for(conf_ev.wait(), timeout=1.5)
+                    await asyncio.wait_for(conf_ev.wait(), timeout=3.0)
                 except asyncio.TimeoutError:
                     pass
                 async with ts['members_lock']:
@@ -6078,7 +6084,7 @@ def load_accounts():
 
 async def main():
     global TEAM_BOTS, USER_GAME_UID, CLAN_ID, AUTO_JOIN_CLAN, GEN_NAME_PREFIX
-    print_colored('JXE BR RANK GLORY BOT')
+    print_colored('CDX BR RANK GLORY BOT')
     loop = asyncio.get_running_loop()
 
     async def _ask(prompt: str) -> str:
@@ -6108,7 +6114,7 @@ async def main():
     _accs = load_accounts()
     if len(_accs) < TEAM_BOTS:
         _need = TEAM_BOTS - len(_accs)
-        _pfx = await _ask('Bot naam prefix (khali = JXE_): ')
+        _pfx = await _ask('Bot naam prefix (khali = CDX_): ')
         if _pfx:
             GEN_NAME_PREFIX = _pfx if _pfx.endswith('_') else _pfx + '_'
         print_info(f'[GEN] accounts {len(_accs)}/{TEAM_BOTS} - {_need} naye {GEN_NAME_PREFIX}xxxx accounts ban rahe...')

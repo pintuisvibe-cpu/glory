@@ -1,0 +1,8 @@
+{
+  "name": "Remix SoraSori Railway Control Panel",
+  "description": "Deploy the SoraSori railway app and manage everything via a no-code HTML dashboard, logs, and admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
