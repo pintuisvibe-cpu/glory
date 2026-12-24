@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guild Glory Telemetry</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="phone">
+<header class="header"><div class="header-row">
+  <div><div class="brand"><span class="dot"></span> Guild Glory Telemetry</div><div class="card-sub" style="margin:4px 0 0" id="glory-sub">Clan Level 1 • Members: 0</div></div>
+  <button class="icon-btn" data-go="index.html">✕</button>
+</div></header>
+<main class="content">
+  <div class="card" id="glory-card"></div>
+  <div class="card"><div class="card-title">Telemetry Sync</div><div class="card-sub">Fetching /GetClanMainPageInfo &amp; /GetClanMembers...</div>
+    <div class="btn-row"><button class="btn primary" id="btn-refresh">Refresh Live</button><button class="btn" data-go="index.html">Close</button></div>
+  </div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const N = window.Nexvo, s = N.state, t = s.telemetry;
+  N.renderChrome(''); N.bindNav();
+  document.getElementById('glory-sub').textContent = (t.clanName || 'No Guild') + ' • Clan Level ' + t.clanLevel + ' • Members: ' + t.memberCount;
+  const rows = [
+    ['Clan Level', t.clanLevel], ['Honor Points', t.honorPoints],
+    ['Total Glory', t.totalGlory], ['Weekly Glory', t.weeklyGlory],
+    ['Session Total Gain', t.totalGained], ['Session Weekly Gain', t.weeklyGained],
+    ['Next Reward At', t.nextRewardAt || '—'], ['Fetched At', t.fetchedAt ? t.fetchedAt.slice(11,19) : '—']
+  ];
+  document.getElementById('glory-card').innerHTML = rows.map(([k,v]) => '<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>').join('');
+  document.getElementById('btn-refresh').addEventListener('click', () => N.actions.refreshTelemetry());
+})();
+</script></body></html>

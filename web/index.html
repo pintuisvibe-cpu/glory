@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACKYMODS — Dashboard</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="phone">
+<header class="header">
+  <div class="header-row">
+    <div><div class="brand"><span class="dot"></span> BLACKYMODS</div><div class="subtitle" data-subtitle>BD • 4-Bot Squad • 00:00:00</div></div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <span class="badge" data-engine-badge>IDLE</span>
+      <button class="icon-btn" data-go="tune.html" title="Engine Performance Tuning">Tune</button>
+      <button class="icon-btn" data-go="support.html" title="Community &amp; Support">⋮</button>
+    </div>
+  </div>
+  <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+    <span class="badge" data-mode-badge>DEMO</span>
+    <span style="font-size:11px;color:var(--dim)">BLACKYMODS • OB56 • v1.0</span>
+  </div>
+</header>
+
+<main class="content">
+  <div class="metric-grid">
+    <div class="metric gold" data-go="reset.html" title="Tap to reset">
+      <div class="label">MATCH GLORY</div><div class="value" id="m-glory">0</div><div class="foot" id="m-glory-foot">Done: 0 • Tap to reset</div>
+    </div>
+    <div class="metric">
+      <div class="label">ACTIVE MATCHES</div><div class="value" id="m-active">0</div><div class="foot" id="m-active-foot">Started: --:--:--</div>
+    </div>
+    <div class="metric green" data-go="accounts.html">
+      <div class="label">ONLINE BOTS</div><div class="value" id="m-online">0 / 0</div><div class="foot" id="m-online-foot">Engine idle</div>
+    </div>
+    <div class="metric">
+      <div class="label">EXP GAINED</div><div class="value" id="m-exp">0</div><div class="foot">Auto-refresh 30s</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2 class="card-title">Engine Controls</h2>
+    <p class="card-sub" id="engine-caption">Launch all saved Client Agents into the automation cycle.</p>
+    <button class="btn primary" id="btn-engine" style="width:100%;font-size:13px;min-height:44px">Start BR Glory Engine</button>
+    <div class="btn-row">
+      <button class="btn gold" data-go="generate.html">Generate Squad</button>
+      <button class="btn blue" data-go="glory.html">Guild Glory Info</button>
+    </div>
+  </section>
+
+  <div class="section-row">
+    <span class="section-title" style="margin:0">Recent Activity</span>
+    <button class="btn sm ghost" data-go="logs.html" style="color:var(--gold2)">View All</button>
+  </div>
+  <div class="card" style="padding:10px" id="recent-activity"></div>
+
+  <div class="btn-row" style="margin-top:12px">
+    <button class="btn sm" data-go="login.html">BLACKY MODS LOGIN</button>
+    <button class="btn sm" data-go="announcement.html">CHECK UPDATES</button>
+    <button class="btn sm" data-go="support.html">Community &amp; Support</button>
+  </div>
+</main>
+
+<nav class="nav">
+  <a href="index.html" class="active" data-tab="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="accounts.html" data-tab="Accounts"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 10 0v2M17 11a3 3 0 1 0 0-6M21 20v-2a4 4 0 0 0-3-3.9"/></svg>Accounts</a>
+  <a href="guild.html" data-tab="Guild"><svg viewBox="0 0 24 24"><path d="M12 2l3 5 6 1-4.5 4.5L18 19l-6-3-6 3 1.5-6.5L3 8l6-1z"/></svg>Guild</a>
+  <a href="logs.html" data-tab="Logs"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Logs</a>
+</nav>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const N = window.Nexvo, s = N.state;
+  N.renderChrome('Home'); N.bindNav(); N.actions.telemetryEvent('CONNECT');
+  document.getElementById('m-glory').textContent = s.matchGlory;
+  document.getElementById('m-glory-foot').textContent = 'Done: ' + s.matchesPlayed + ' • Tap to reset';
+  document.getElementById('m-active').textContent = s.engine === 'ACTIVE' ? Math.max(1, s.agents.filter(a=>!a.paused).length) : 0;
+  document.getElementById('m-active-foot').textContent = s.engine === 'ACTIVE' ? 'Live in match' : 'Started: --:--:--';
+  document.getElementById('m-online').textContent = s.onlineBots + ' / ' + Math.max(s.agents.length, 0);
+  document.getElementById('m-online-foot').textContent = s.engine === 'ACTIVE' ? 'Connected & active' : 'Engine idle';
+  document.getElementById('m-exp').textContent = s.expGained;
+  const btn = document.getElementById('btn-engine');
+  if (s.engine === 'ACTIVE') {
+    btn.className = 'btn danger'; btn.textContent = 'Stop BR Glory Engine';
+    document.getElementById('engine-caption').textContent = 'Engine is running in the background.';
+  }
+  btn.addEventListener('click', () => {
+    if (s.engine === 'ACTIVE') N.actions.stopEngine(); else N.actions.startEngine();
+  });
+  const recent = document.getElementById('recent-activity');
+  const items = s.logs.slice(-5).reverse();
+  recent.innerHTML = items.length ? items.map(e =>
+    '<div class="log-line '+(e.level||'info')+'"><span class="ts">'+e.timestamp.slice(11,19)+'</span>'+e.message+'</div>'
+  ).join('') : '<div class="empty">No Recent Activity</div>';
+  setInterval(() => { if (s.engine === 'ACTIVE') { N.actions.triggerCycle(); } }, 30000);
+})();
+</script></body></html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACKYMODS — Guild</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="phone">
+<header class="header">
+  <div class="header-row">
+    <div><div class="brand"><span class="dot"></span> BLACKYMODS</div><div class="subtitle" data-subtitle></div></div>
+    <div style="display:flex;gap:6px;align-items:center"><span class="badge" data-engine-badge>IDLE</span><button class="icon-btn" data-go="tune.html">Tune</button><button class="icon-btn" data-go="support.html">⋮</button></div>
+  </div>
+</header>
+<main class="content">
+  <section class="card">
+    <h2 class="card-title">Squad Mode</h2>
+    <div class="seg" id="mode-seg">
+      <button class="btn" data-mode="NORMAL_4BOT">4-Bot Squad</button>
+      <button class="btn" data-mode="CAPTAIN_3BOT">Captain 3+1</button>
+      <button class="btn" data-mode="SOLO_BR">Solo BR</button>
+    </div>
+    <div id="captain-wrap" class="field" style="display:none">
+      <label>Captain Game UID</label><input class="input" id="captain-uid" placeholder="e.g. 2849102841">
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="card-title">Region</h2>
+    <div id="region-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px"></div>
+  </section>
+  <section class="card">
+    <h2 class="card-title">Guild / Clan Automation</h2>
+    <div class="field"><label>Enter Guild / Clan ID</label><input class="input" id="clan-id" placeholder="Enter Guild / Clan ID"></div>
+    <label class="check"><input type="checkbox" id="only-guildless"><span>Only Guildless Bots (skip other guilds)</span></label>
+    <label class="check"><input type="checkbox" id="leave-old"><span>Leave Old Guild First (Switch Guild)</span></label>
+    <div class="btn-row">
+      <button class="btn primary" id="btn-join">Join All</button>
+      <button class="btn danger" id="btn-leave">Leave All</button>
+      <button class="btn blue" data-go="glory.html">Glory Info</button>
+    </div>
+  </section>
+  <div class="section-title">Joined Guild Members (<span id="joined-count">0</span>)</div>
+  <div class="card" id="joined-list" style="padding:6px 14px"></div>
+</main>
+<nav class="nav">
+  <a href="index.html" data-tab="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="accounts.html" data-tab="Accounts"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 10 0v2M17 11a3 3 0 1 0 0-6M21 20v-2a4 4 0 0 0-3-3.9"/></svg>Accounts</a>
+  <a href="guild.html" class="active" data-tab="Guild"><svg viewBox="0 0 24 24"><path d="M12 2l3 5 6 1-4.5 4.5L18 19l-6-3-6 3 1.5-6.5L3 8l6-1z"/></svg>Guild</a>
+  <a href="logs.html" data-tab="Logs"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Logs</a>
+</nav>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const N = window.Nexvo, s = N.state;
+  N.renderChrome('Guild'); N.bindNav();
+  const regions = ['ALL','IND','BD','SGP','CIS','AMER','EUROPE','BR','ID','TH','VN','ME','PK','TW','RU'];
+  const grid = document.getElementById('region-grid');
+  grid.innerHTML = regions.map(r => '<button class="btn sm '+(s.region===r?'active':'')+'" data-region="'+r+'">'+r+'</button>').join('');
+  function syncMode(){
+    document.querySelectorAll('#mode-seg .btn').forEach(b => b.classList.toggle('active', b.dataset.mode === s.mode));
+    document.getElementById('captain-wrap').style.display = s.mode === 'CAPTAIN_3BOT' ? '' : 'none';
+  }
+  syncMode();
+  document.getElementById('mode-seg').addEventListener('click', e => {
+    const b = e.target.closest('[data-mode]'); if (!b) return;
+    s.mode = b.dataset.mode; syncMode(); N.renderChrome('Guild'); N.save();
+  });
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('[data-region]'); if (!b) return;
+    s.region = b.dataset.region; grid.querySelectorAll('.btn').forEach(x => x.classList.toggle('active', x === b));
+    N.renderChrome('Guild'); N.save();
+  });
+  document.getElementById('captain-uid').value = s.captainUid || '';
+  document.getElementById('captain-uid').addEventListener('input', e => { s.captainUid = e.target.value; N.save(); });
+  document.getElementById('clan-id').value = s.clanId || '';
+  document.getElementById('clan-id').addEventListener('input', e => { s.clanId = e.target.value; N.save(); });
+  document.getElementById('btn-join').addEventListener('click', () => N.actions.joinAll());
+  document.getElementById('btn-leave').addEventListener('click', () => N.actions.leaveAll());
+  const joined = s.agents.filter(a => a.clanId);
+  document.getElementById('joined-count').textContent = joined.length;
+  document.getElementById('joined-list').innerHTML = joined.length ? joined.map(a =>
+    '<div class="list-item"><div><div class="name">'+a.name+'</div><div class="meta">UID: '+a.uid+' • Guild: Joined ('+a.clanId+')</div></div><span class="badge green">Joined</span></div>'
+  ).join('') : '<div class="empty">No joined guild members yet</div>';
+})();
+</script></body></html>

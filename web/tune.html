@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engine Performance Tuning</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="phone">
+<header class="header"><div class="header-row">
+  <div><div class="brand"><span class="dot"></span> Engine Performance Tuning</div><div class="card-sub" style="margin:4px 0 0">Parallel match stacking, keepalive, and friend automation</div></div>
+  <button class="icon-btn" data-go="index.html">✕</button>
+</div></header>
+<main class="content">
+  <div class="card">
+    <div class="field"><label>Max Concurrent Matches per Bot (0 = Unlimited, 1–250)</label><input class="input" type="number" id="s-conc"></div>
+    <div class="field"><label>Max Match Duration (seconds)</label><input class="input" type="number" id="s-dur"></div>
+    <div class="field"><label>Match Idle Completion Timeout (seconds)</label><input class="input" type="number" id="s-idle"></div>
+    <div class="field"><label>Spawn Stillness Delay (seconds)</label><input class="input" type="number" id="s-delay"></div>
+  </div>
+  <div class="card" id="switches"></div>
+  <div class="btn-row"><button class="btn gold" id="btn-save">Save Tuning</button><button class="btn" data-go="index.html">Cancel</button></div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const N = window.Nexvo, s = N.state, t = s.settings;
+  N.renderChrome(''); N.bindNav();
+  document.getElementById('s-conc').value = t.maxConcurrentMatches;
+  document.getElementById('s-dur').value = t.maxMatchDurationSec;
+  document.getElementById('s-idle').value = t.matchIdleTimeoutSec;
+  document.getElementById('s-delay').value = t.positionStartDelaySec;
+  const toggles = [
+    ['autoAcceptFriends','Auto-Accept Friend Requests','Confirm incoming 0600 social requests'],
+    ['httpPing','HTTP Ping Keepalive','Send 16B /Ping every 20s per worker'],
+    ['movementDutyCycle','Movement Duty Cycle','BLACKYMODS 10s quiet / 10s burst cadence'],
+    ['homerUdp','Homer Active Skill UDP (248)','Optional active skill cast every 28-38s'],
+    ['spoofRegionIp','Spoof Region IP Headers','Pin X-Forwarded-For to server CIDR pool'],
+    ['proxyExitHunting','Proxy Exit Hunting (Guest Gen)','Use multi-country public SOCKS/HTTP relays on 403/429'],
+    ['safePlayJitter','Safe Play Timing Jitter','Naturalize packet intervals'],
+    ['legacyPulse','Legacy Activity Pulse (104/105)','Optional fallback alongside 2000/2001 sync']
+  ];
+  document.getElementById('switches').innerHTML = toggles.map(([k,title,desc]) =>
+    '<div class="switch-row"><div><div class="t">'+title+'</div><div class="d">'+desc+'</div></div>'+
+    '<label class="switch"><input type="checkbox" data-k="'+k+'" '+(t[k]?'checked':'')+'><span class="slider"></span></label></div>'
+  ).join('');
+  document.getElementById('switches').addEventListener('change', e => {
+    const k = e.target.dataset.k; if (k) { t[k] = e.target.checked; N.save(); }
+  });
+  [['s-conc','maxConcurrentMatches'],['s-dur','maxMatchDurationSec'],['s-idle','matchIdleTimeoutSec'],['s-delay','positionStartDelaySec']].forEach(([id,k]) => {
+    document.getElementById(id).addEventListener('input', e => { t[k] = Number(e.target.value) || 0; N.save(); });
+  });
+  document.getElementById('btn-save').addEventListener('click', () => N.actions.saveTuning());
+})();
+</script></body></html>

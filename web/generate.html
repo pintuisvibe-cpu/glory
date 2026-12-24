@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generate Guest Squad</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="phone">
+<header class="header"><div class="header-row">
+  <div><div class="brand"><span class="dot"></span> Generate Guest Squad</div><div class="card-sub" style="margin:4px 0 0">Fast registration with auto Homer, banner &amp; bio</div></div>
+  <button class="icon-btn" data-go="index.html">✕</button>
+</div></header>
+<main class="content">
+  <div class="card">
+    <label class="field"><label>Number of Guest Accounts</label></label>
+    <div class="seg" id="count-seg">
+      <button class="btn" data-n="1">1 Bots</button><button class="btn" data-n="4">4 Bots</button>
+      <button class="btn" data-n="8">8 Bots</button><button class="btn" data-n="15">15 Bots</button>
+    </div>
+    <div class="card-sub" id="region-line"></div>
+    <div class="field"><label>Guild ID (optional, leave empty for none)</label><input class="input" id="g-id" placeholder="Guild ID (optional, leave empty for none)"></div>
+    <label class="check"><input type="checkbox" id="auto-join"><span>Auto-Join Guild on Generate</span></label>
+    <div class="card-sub" id="gen-status" style="margin-top:10px">Ready to generate.</div>
+  </div>
+  <div class="btn-row"><button class="btn primary" id="btn-start-gen">Start Generation</button><button class="btn" data-go="index.html">Close</button></div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const N = window.Nexvo, g = N.state.generate;
+  N.renderChrome(''); N.bindNav();
+  function sync(){
+    document.querySelectorAll('#count-seg .btn').forEach(b => b.classList.toggle('active', Number(b.dataset.n) === Number(g.count)));
+    document.getElementById('region-line').textContent = 'Region: '+g.region+'  |  Prefix: '+g.prefix;
+  }
+  sync();
+  document.getElementById('count-seg').addEventListener('click', e => {
+    const b = e.target.closest('[data-n]'); if (!b) return; g.count = Number(b.dataset.n); sync(); N.save();
+  });
+  document.getElementById('g-id').value = g.guildId || '';
+  document.getElementById('g-id').addEventListener('input', e => { g.guildId = e.target.value; N.save(); });
+  document.getElementById('auto-join').checked = !!g.autoJoin;
+  document.getElementById('auto-join').addEventListener('change', e => { g.autoJoin = e.target.checked; N.save(); });
+  document.getElementById('btn-start-gen').addEventListener('click', () => N.actions.generateSquad());
+})();
+</script></body></html>
