@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACKY MODS LOGIN</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="phone">
+<header class="header"><div class="header-row">
+  <div><div class="brand"><span class="dot"></span> BLACKY MODS LOGIN</div><div class="subtitle">Enter your license key to continue</div></div>
+  <button class="icon-btn" data-go="index.html">Dashboard →</button>
+</div></header>
+<main class="content" style="padding-top:28px">
+  <div class="card" style="text-align:center;padding:24px 16px">
+    <div style="font-size:34px;font-weight:900;color:var(--gold2);letter-spacing:1px">BLACKYMODS</div>
+    <div class="card-sub" style="margin-top:6px">GLORY BOT V1 • OB56 • v1.0</div>
+    <span class="badge gold" id="login-mode">DEMO</span>
+  </div>
+  <div class="card">
+    <div class="field"><label>Enter License Key...</label><input class="input" id="key" placeholder="Enter your license key"></div>
+    <label class="check"><input type="checkbox" id="remember" checked><span>Remember</span></label>
+    <button class="btn gold" id="btn-verify" style="width:100%;font-size:13px">VERIFY KEY</button>
+    <div class="btn-row"><button class="btn blue" id="btn-getkey">GET LICENSE KEY</button><button class="btn" id="btn-copy">Copy Device ID</button></div>
+    <div class="card-sub" id="device-line" style="margin-top:12px"></div>
+  </div>
+  <div class="btn-row"><button class="btn" data-go="settings.html">API Connection</button><button class="btn" data-go="announcement.html">WHAT'S NEW</button><button class="btn" data-go="support.html">Telegram</button></div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const N = window.Nexvo, s = N.state;
+  N.renderChrome(''); N.bindNav();
+  document.getElementById('login-mode').textContent = N.isApiMode() ? 'API LIVE' : 'DEMO';
+  document.getElementById('device-line').textContent = 'Device ID: ' + s.deviceId;
+  document.getElementById('key').value = s.licenseKey || '';
+  document.getElementById('btn-copy').addEventListener('click', () => {
+    navigator.clipboard && navigator.clipboard.writeText(s.deviceId);
+    N.toast('Device ID copied: ' + s.deviceId, 'ok');
+  });
+  document.getElementById('btn-verify').addEventListener('click', () => {
+    const k = document.getElementById('key').value.trim();
+    if (!k) return N.toast('Please enter your license key.', 'err');
+    if (document.getElementById('remember').checked) s.licenseKey = k;
+    N.actions.verifyLicense(k);
+  });
+  document.getElementById('btn-getkey').addEventListener('click', () => window.open('https://t.me/Blackyhere', '_blank', 'noopener'));
+})();
+</script></body></html>

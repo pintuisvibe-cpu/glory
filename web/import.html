@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Import Bot JSON</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="phone">
+<header class="header"><div class="header-row">
+  <div><div class="brand"><span class="dot"></span> Import Bot JSON</div><div class="card-sub" style="margin:4px 0 0">Pick a .json file or paste exported bot JSON</div></div>
+  <button class="icon-btn" data-go="accounts.html">✕</button>
+</div></header>
+<main class="content">
+  <div class="card">
+    <button class="btn blue" id="btn-pick" style="width:100%">Pick .json File</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <div class="section-title">Or Paste Bot JSON Array</div>
+    <textarea id="paste" placeholder="Paste bot JSON array [...]"></textarea>
+  </div>
+  <div class="btn-row"><button class="btn primary" id="btn-import">Import Pasted</button><button class="btn" data-go="accounts.html">Cancel</button></div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const N = window.Nexvo;
+  N.renderChrome(''); N.bindNav();
+  document.getElementById('btn-pick').addEventListener('click', () => document.getElementById('file').click());
+  document.getElementById('file').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { document.getElementById('paste').value = r.result; };
+    r.readAsText(f);
+  });
+  document.getElementById('btn-import').addEventListener('click', () => {
+    try { N.actions.importJson(document.getElementById('paste').value); }
+    catch (err) { N.toast(err.message || 'Import failed', 'err'); }
+  });
+})();
+</script></body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reset Match Counter</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="phone">
+<header class="header"><div class="header-row">
+  <div><div class="brand"><span class="dot"></span> Reset Match Counter</div><div class="card-sub" style="margin:4px 0 0">Reset local match glory counter</div></div>
+  <button class="icon-btn" data-go="index.html">✕</button>
+</div></header>
+<main class="content">
+  <div class="card">
+    <p class="card-sub" id="warn-text"></p>
+    <div class="kv"><span>Current Match Glory</span><b id="current-glory">0</b></div>
+  </div>
+  <div class="btn-row"><button class="btn danger" id="btn-reset">Reset to 0</button><button class="btn" data-go="index.html">Cancel</button></div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const N = window.Nexvo, s = N.state;
+  N.renderChrome(''); N.bindNav();
+  document.getElementById('current-glory').textContent = s.matchGlory;
+  document.getElementById('warn-text').textContent = "This resets only the app's local match counter ("+s.matchGlory+"). Real server telemetry is unaffected.";
+  document.getElementById('btn-reset').addEventListener('click', () => N.actions.resetGlory());
+})();
+</script></body></html>

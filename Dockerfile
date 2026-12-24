@@ -1,32 +1,18 @@
-FROM node:22-bookworm-slim
-
-# Install Python 3 and build tools needed by cryptography / protobuf / uvloop
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3 \
-    python3-pip \
-    python3-venv \
-    ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
+FROM node:20-alpine
 
 WORKDIR /app
+ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=3000
 
-# Create isolated Python venv for bot dependencies
-RUN python3 -m venv /opt/venv
-ENV PATH="/opt/venv/bin:$PATH"
-ENV PYTHON_BIN="/opt/venv/bin/python3"
-
-COPY bot/requirements.txt ./bot/requirements.txt
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r ./bot/requirements.txt
-
-# Install Node dependencies & build Vite frontend
-COPY package*.json ./
-RUN npm install --include=dev
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
 
 COPY . .
-RUN npm run build
 
-ENV NODE_ENV=production
+USER node
 EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:' + (process.env.PORT || 3000) + '/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
 
-CMD ["npm", "start"]
+CMD ["node", "src/index.js"]

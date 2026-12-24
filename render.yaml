@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: nexvo-web-api
+    runtime: node
+    plan: starter
+    region: singapore
+    rootDir: .
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: SIGNING_SECRET
+        generateValue: true
+      - key: SESSION_TTL_SEC
+        value: "3600"
+      - key: CHALLENGE_TTL_SEC
+        value: "300"
+      - key: RATE_LIMIT_PER_MIN
+        value: "60"

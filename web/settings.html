@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connection Status</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="phone">
+<header class="header"><div class="header-row">
+  <div><div class="brand"><span class="dot"></span> Connection Status</div><div class="card-sub" style="margin:4px 0 0">Auto-connected to the backend on this host</div></div>
+  <button class="icon-btn" data-go="support.html">✕</button>
+</div></header>
+<main class="content">
+  <div class="card">
+    <h2 class="card-title" id="status-title">Connecting…</h2>
+    <p class="card-sub" id="status-sub">Checking same-origin /api/client/bootstrap</p>
+    <div class="kv"><span>Mode</span><b id="c-mode">—</b></div>
+    <div class="kv"><span>API Base</span><b id="c-base">same origin (/api)</b></div>
+    <div class="kv"><span>Client ID</span><b id="c-id" class="mono" style="font-size:11px">—</b></div>
+    <div class="kv"><span>Key Valid Until</span><b id="c-exp">—</b></div>
+    <div class="btn-row"><button class="btn primary" id="btn-test">Test Backend</button><button class="btn" id="btn-reconnect">Reconnect</button></div>
+  </div>
+  <details class="card">
+    <summary style="font-weight:800;cursor:pointer">Advanced: connect to a separate API host</summary>
+    <p class="card-sub" style="margin-top:10px">Not needed when the HTML pages and API are hosted together on Render / Railway / VPS / local Node. Only use this if you host the frontend on a different domain.</p>
+    <div class="field"><label>Custom API Base URL</label><input class="input" id="api-base" placeholder="https://your-app.onrender.com"></div>
+    <div class="field"><label>Custom Signing Secret</label><input class="input" id="api-secret" type="password" placeholder="Signing secret"></div>
+    <button class="btn blue" id="btn-save" style="width:100%">Apply Override</button>
+  </details>
+</main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const N = window.Nexvo;
+  N.renderChrome(''); N.bindNav();
+  function draw(){
+    const live = N.isApiMode();
+    document.getElementById('status-title').textContent = live ? 'Auto-Connected ✓' : 'Demo Mode (backend unavailable)';
+    document.getElementById('status-sub').textContent = live
+      ? 'Pages and API are served from the same host — no configuration required.'
+      : 'Open this dashboard through the Node server (npm start) to auto-connect.';
+    document.getElementById('c-mode').textContent = live ? (N.settings.override ? 'CUSTOM API' : 'AUTO API LIVE') : 'DEMO';
+    document.getElementById('c-base').textContent = N.settings.apiBase || 'same origin (/api)';
+    document.getElementById('c-id').textContent = N.settings.clientId || '—';
+    document.getElementById('c-exp').textContent = N.settings.expiresAt ? N.settings.expiresAt.slice(11,19) + ' UTC' : '—';
+    document.getElementById('api-base').value = N.settings.apiBase || '';
+    document.getElementById('api-secret').value = N.settings.override ? (N.settings.secret || '') : '';
+  }
+  N.bootstrap().then(draw);
+  document.getElementById('btn-test').addEventListener('click', async () => {
+    try {
+      const r = await fetch((N.settings.apiBase || '') + '/health');
+      const d = await r.json();
+      N.toast(r.ok ? 'Backend OK · Engine: ' + d.engineState : 'HTTP ' + r.status, r.ok ? 'ok' : 'err');
+    } catch (e) { N.toast('Backend unreachable: ' + e.message, 'err'); }
+  });
+  document.getElementById('btn-reconnect').addEventListener('click', async () => {
+    N.settings.override = false; N.settings.apiBase = ''; N.settings.secret = '';
+    N.saveSettings();
+    location.reload();
+  });
+  document.getElementById('btn-save').addEventListener('click', () => {
+    N.settings.apiBase = document.getElementById('api-base').value.trim();
+    N.settings.secret = document.getElementById('api-secret').value.trim();
+    N.settings.override = true; N.settings.autoConnected = false;
+    N.saveSettings(); N.toast('Custom API override applied', 'ok'); draw();
+  });
+  draw();
+})();
+</script></body></html>

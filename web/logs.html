@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACKYMODS — Logs</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="phone">
+<header class="header">
+  <div class="header-row">
+    <div><div class="brand"><span class="dot"></span> BLACKYMODS</div><div class="subtitle" data-subtitle></div></div>
+    <div style="display:flex;gap:6px;align-items:center"><span class="badge" data-engine-badge>IDLE</span><button class="icon-btn" data-go="tune.html">Tune</button><button class="icon-btn" data-go="support.html">⋮</button></div>
+  </div>
+</header>
+<main class="content">
+  <div class="seg" id="filter">
+    <button class="btn active" data-level="ALL">ALL</button>
+    <button class="btn" data-level="success">SUCCESS</button>
+    <button class="btn" data-level="warn">WARN</button>
+    <button class="btn danger" id="btn-clear">Clear</button>
+  </div>
+  <div class="card" id="log-list" style="padding:10px"></div>
+</main>
+<nav class="nav">
+  <a href="index.html" data-tab="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="accounts.html" data-tab="Accounts"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 10 0v2M17 11a3 3 0 1 0 0-6M21 20v-2a4 4 0 0 0-3-3.9"/></svg>Accounts</a>
+  <a href="guild.html" data-tab="Guild"><svg viewBox="0 0 24 24"><path d="M12 2l3 5 6 1-4.5 4.5L18 19l-6-3-6 3 1.5-6.5L3 8l6-1z"/></svg>Guild</a>
+  <a href="logs.html" class="active" data-tab="Logs"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Logs</a>
+</nav>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const N = window.Nexvo, s = N.state;
+  N.renderChrome('Logs'); N.bindNav();
+  let level = 'ALL';
+  function draw(){
+    const items = s.logs.slice().reverse().filter(e => level === 'ALL' || e.level === level);
+    document.getElementById('log-list').innerHTML = items.length ? items.map(e =>
+      '<div class="log-line '+(e.level||'info')+'"><span class="ts">'+e.timestamp.slice(11,19)+'</span>'+e.message+'</div>'
+    ).join('') : '<div class="empty">No logs for this filter</div>';
+  }
+  document.getElementById('filter').addEventListener('click', e => {
+    if (e.target.id === 'btn-clear') { N.actions.clearLogs(); return; }
+    const b = e.target.closest('[data-level]'); if (!b) return;
+    level = b.dataset.level;
+    document.querySelectorAll('#filter [data-level]').forEach(x => x.classList.toggle('active', x === b));
+    draw();
+  });
+  draw();
+})();
+</script></body></html>

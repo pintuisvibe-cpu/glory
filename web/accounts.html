@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACKYMODS — Accounts</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="phone">
+<header class="header">
+  <div class="header-row">
+    <div><div class="brand"><span class="dot"></span> BLACKYMODS</div><div class="subtitle" data-subtitle></div></div>
+    <div style="display:flex;gap:6px;align-items:center"><span class="badge" data-engine-badge>IDLE</span><button class="icon-btn" data-go="tune.html">Tune</button><button class="icon-btn" data-go="support.html">⋮</button></div>
+  </div>
+</header>
+<main class="content">
+  <div class="card">
+    <h2 class="card-title">Accounts</h2>
+    <p class="card-sub">Session Management &amp; Client Agent roster</p>
+    <div class="btn-row"><button class="btn gold" id="btn-lookup">Guild Lookup</button><button class="btn" id="btn-export">Export JSON</button></div>
+    <div class="btn-row"><button class="btn" data-go="import.html">Import JSON</button><button class="btn blue" id="btn-prewarm">Pre-Warm</button></div>
+    <div class="btn-row"><button class="btn primary" data-go="generate.html">+ Generate Guests</button></div>
+  </div>
+  <div class="section-row"><span class="section-title" id="count-title">Saved Client Agents (0)</span><button class="btn sm ghost" data-go="generate.html" style="color:var(--gold2)">Generate Squad</button></div>
+  <div class="card" id="agent-list" style="padding:6px 14px"></div>
+</main>
+<nav class="nav">
+  <a href="index.html" data-tab="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="accounts.html" class="active" data-tab="Accounts"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 10 0v2M17 11a3 3 0 1 0 0-6M21 20v-2a4 4 0 0 0-3-3.9"/></svg>Accounts</a>
+  <a href="guild.html" data-tab="Guild"><svg viewBox="0 0 24 24"><path d="M12 2l3 5 6 1-4.5 4.5L18 19l-6-3-6 3 1.5-6.5L3 8l6-1z"/></svg>Guild</a>
+  <a href="logs.html" data-tab="Logs"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>Logs</a>
+</nav>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const N = window.Nexvo, s = N.state;
+  N.renderChrome('Accounts'); N.bindNav();
+  document.getElementById('count-title').textContent = 'Saved Client Agents (' + s.agents.length + ')';
+  const list = document.getElementById('agent-list');
+  if (!s.agents.length) list.innerHTML = '<div class="empty">No Bot Accounts Saved</div>';
+  else list.innerHTML = s.agents.map((a,i) =>
+    '<div class="list-item"><div><div class="name">'+(a.leader?'★ LEADER • ':'')+a.name+' <span class="badge '+(a.paused?'gray':'green')+'">'+(a.paused?'PAUSED':a.status)+'</span></div>'+
+    '<div class="meta">UID: '+a.uid+' • '+a.region+' • '+(a.clanId?'Guild: Joined ('+a.clanId+')':'Guild: Not Joined')+'</div></div>'+
+    '<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">'+
+    '<button class="btn sm" data-act="pause" data-i="'+i+'">'+(a.paused?'Resume':'Pause')+'</button>'+
+    '<button class="btn sm" data-act="leader" data-i="'+i+'">Leader</button>'+
+    '<button class="btn sm danger" data-act="remove" data-i="'+i+'">×</button></div></div>'
+  ).join('');
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const i = Number(b.dataset.i), a = s.agents[i]; if (!a) return;
+    if (b.dataset.act === 'pause') {
+      a.paused = !a.paused; a.status = a.paused ? 'PAUSED' : 'READY';
+      N.log('[AGENT] '+a.name+(a.paused?' paused':' resumed'), 'warn', a.sessionId);
+    } else if (b.dataset.act === 'leader') {
+      s.agents.forEach(x => x.leader = false); a.leader = true;
+      N.log('[SQUAD] set as squad leader: '+a.name, 'info', a.sessionId);
+    } else if (b.dataset.act === 'remove') {
+      s.agents.splice(i,1); N.log('[AGENT] Removed '+a.name, 'warn');
+    }
+    N.save(); location.reload();
+  });
+  document.getElementById('btn-export').addEventListener('click', () => N.actions.exportJson());
+  document.getElementById('btn-prewarm').addEventListener('click', () => N.actions.preWarm());
+  document.getElementById('btn-lookup').addEventListener('click', () => location.href='glory.html');
+})();
+</script></body></html>

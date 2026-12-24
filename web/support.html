@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community &amp; Support</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="phone">
+<header class="header"><div class="header-row">
+  <div><div class="brand"><span class="dot"></span> Community &amp; Support</div><div class="card-sub" style="margin:4px 0 0">Official Telegram channel and developer contact</div></div>
+  <button class="icon-btn" data-go="index.html">✕</button>
+</div></header>
+<main class="content">
+  <div class="card">
+    <p class="card-sub">Join our official Telegram channel for updates, or contact @Blackyhere for any issue or query.</p>
+    <div class="btn-row"><button class="btn blue" id="btn-tg">Join Telegram</button><button class="btn" id="btn-yt">YouTube</button><button class="btn" id="btn-ig">Instagram</button></div>
+  </div>
+  <div class="card">
+    <button class="btn" id="btn-contact" style="width:100%">Developer Contact: @Blackyhere</button>
+    <div class="btn-row"><button class="btn danger" data-go="reset.html">Reset Match Glory Counter</button></div>
+    <div class="btn-row"><button class="btn gold" data-go="announcement.html">Check for Updates (v1.0)</button></div>
+    <div class="btn-row"><button class="btn" data-go="login.html">BLACKY MODS LOGIN</button><button class="btn" data-go="settings.html">API Connection</button></div>
+  </div>
+  <div class="btn-row"><button class="btn" data-go="index.html">Close</button></div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const N = window.Nexvo;
+  N.renderChrome(''); N.bindNav();
+  const links = {
+    'btn-tg': 'https://t.me/+ULAjmvuw9sM1ZTVl',
+    'btn-yt': 'https://t.me/NexvoMods01',
+    'btn-ig': 'https://viku.urlking.in/blacky001',
+    'btn-contact': 'https://t.me/Blackyhere'
+  };
+  Object.keys(links).forEach(id => document.getElementById(id).addEventListener('click', () => {
+    window.open(links[id], '_blank', 'noopener');
+    N.toast('Opening ' + id.replace('btn-','').toUpperCase() + ' link');
+  }));
+})();
+</script></body></html>

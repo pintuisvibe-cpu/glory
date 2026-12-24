@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Announcement &amp; Updates</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="phone">
+<header class="header"><div class="header-row">
+  <div><div class="brand"><span class="dot"></span> Announcement</div><div class="subtitle">WHAT'S NEW • v1.0</div></div>
+  <button class="icon-btn" data-go="index.html">OK, GOT IT</button>
+</div></header>
+<main class="content">
+  <div class="card">
+    <h2 class="card-title">Update Available</h2>
+    <p class="card-sub">This web dashboard mirrors the Android client screens and is connected to the NEXVO Web API.</p>
+    <div class="kv"><span>Version</span><b>1.0</b></div>
+    <div class="kv"><span>Engine State</span><b id="a-state">IDLE</b></div>
+    <div class="kv"><span>API Mode</span><b id="a-mode">DEMO</b></div>
+    <div class="btn-row"><button class="btn primary" id="btn-update">UPDATE NOW</button><button class="btn" data-go="index.html">CONTINUE</button></div>
+  </div>
+  <div class="card">
+    <h2 class="card-title">Server Maintenance</h2>
+    <p class="card-sub">Server is under scheduled maintenance. Please check back shortly. ● Waiting for server to come back online...</p>
+  </div>
+  <div class="card">
+    <h2 class="card-title">App Expired! Update Now.</h2>
+    <p class="card-sub">A mandatory update (v1.0) is required to continue. Tap UPDATE NOW to retry install. Allow 'Install unknown apps', then tap UPDATE NOW again.</p>
+    <button class="btn gold" id="btn-download" style="width:100%">OPEN DOWNLOAD</button>
+  </div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const N = window.Nexvo;
+  N.renderChrome(''); N.bindNav();
+  document.getElementById('a-state').textContent = N.state.engine;
+  document.getElementById('a-mode').textContent = N.isApiMode() ? 'API LIVE' : 'DEMO';
+  document.getElementById('btn-update').addEventListener('click', () => location.href='settings.html');
+  document.getElementById('btn-download').addEventListener('click', () => N.toast('Web version is already up to date', 'ok'));
+})();
+</script></body></html>
